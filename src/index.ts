@@ -9,6 +9,23 @@ const app = new App({
 });
 
 (async () => {
+    app.event('member_joined_channel', async ({ event, say }) => {
+        if (event.channel === process.env.CHANNEL_ID) {
+            await say(`Welcome to my channel <@${event.user}>!`)
+        }
+    });
+
+    app.message(':oke:', async ({ message, say }) => {
+        if (
+            message.subtype === undefined ||
+            message.subtype === 'bot_message' ||
+            message.subtype === 'file_share' ||
+            message.subtype === 'thread_broadcast'
+        ) {
+            await say(`That's my favorite emoji! :oke: <@${message.user}>`);
+        }
+    });
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Your Slack bot is running!')
