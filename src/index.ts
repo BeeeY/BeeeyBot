@@ -22,9 +22,20 @@ const app = new App({
             message.subtype === 'file_share' ||
             message.subtype === 'thread_broadcast'
         ) {
-            await say(`That's my favorite emoji! :oke: <@${message.user}>`);
+            await say(`Best emoji :oke: <@${message.user}>`);
         }
     });
+
+    app.event('app_mention', async ({ event, say }) => {
+    await say(`Hi <@${event.user}>!`);
+    });
+
+
+    app.command('/beey-echo', async ({ command, ack, respond }) => {
+    await ack();
+    await respond(`${command.text}`);
+    });
+
 
     await app.start(process.env.PORT || 3000);
 
